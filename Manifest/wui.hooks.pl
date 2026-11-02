@@ -5,7 +5,7 @@
 :- use_module(ciaobld(third_party_custom)).
 
 % (hook)
-'$builder_hook'(custom_run(fetch_externals, [])) :- !,
+custom_run(fetch_externals, []) :- !,
     third_party_custom_install(wui).
 
 m_bundle_foreign_dep(wui, cmd, 'node', 'Node (http://nodejs.org)').
@@ -27,7 +27,7 @@ m_bundle_foreign_dep(wui, npm, 'source-code-pro', 'https://github.com/adobe-font
 :- use_module(ciaobld(site_aux)).
 
 % (hook)
-'$builder_hook'(custom_run(dist, [])) :- !,
+custom_run(dist, []) :- !,
     site_build.
 
 site_build :-
