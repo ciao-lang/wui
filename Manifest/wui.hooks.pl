@@ -8,18 +8,19 @@
 custom_run(fetch_externals, []) :- !,
     third_party_custom_install(wui).
 
-m_bundle_foreign_dep(wui, cmd, 'node', 'Node (http://nodejs.org)').
-m_bundle_foreign_dep(wui, cmd, 'npm', 'NPM (http://www.npmjs.com)').
+% (hook)
+foreign_dep(cmd, 'node', 'Node (http://nodejs.org)').
+foreign_dep(cmd, 'npm', 'NPM (http://www.npmjs.com)').
 %
-m_bundle_foreign_dep(wui, npm, 'codemirror', 'https://codemirror.net').
+foreign_dep(npm, 'codemirror', 'https://codemirror.net').
 %
-% m_bundle_foreign_dep(wui, npm, '@popperjs/core', 'https://popper.js.org'). % TODO: requires for bootstrap
-% m_bundle_foreign_dep(wui, npm, 'jquery', 'https://jquery.com'). % TODO: avoid this dep
-% m_bundle_foreign_dep(wui, npm, 'bootstrap', 'http://getbootstrap.com'). % TODO: avoid this dep
-% m_bundle_foreign_dep(wui, npm, 'bootswatch', 'http://bootswatch.com'). % TODO: avoid this dep
+% foreign_dep(npm, '@popperjs/core', 'https://popper.js.org'). % TODO: requires for bootstrap
+% foreign_dep(npm, 'jquery', 'https://jquery.com'). % TODO: avoid this dep
+% foreign_dep(npm, 'bootstrap', 'http://getbootstrap.com'). % TODO: avoid this dep
+% foreign_dep(npm, 'bootswatch', 'http://bootswatch.com'). % TODO: avoid this dep
 % Some web fonts
-m_bundle_foreign_dep(wui, npm, 'source-sans-pro', 'https://github.com/adobe-fonts/source-sans-pro').
-m_bundle_foreign_dep(wui, npm, 'source-code-pro', 'https://github.com/adobe-fonts/source-code-pro').
+foreign_dep(npm, 'source-sans-pro', 'https://github.com/adobe-fonts/source-sans-pro').
+foreign_dep(npm, 'source-code-pro', 'https://github.com/adobe-fonts/source-code-pro').
 
 % ---------------------------------------------------------------------------
 % Prepare site/ for distribution (or file serving)
