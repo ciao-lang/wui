@@ -2,11 +2,11 @@
 
 :- doc(title,  "Bundle Hooks for WUI").
 
-:- use_module(ciaobld(third_party_custom)).
+:- use_module(ciaobld(foreign_custom)).
 
 % (hook)
 custom_run(fetch_externals, []) :- !,
-    third_party_custom_install(wui).
+    foreign_custom_install(wui).
 
 % (hook)
 foreign_dep(cmd, 'node', 'Node (http://nodejs.org)').

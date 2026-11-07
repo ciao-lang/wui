@@ -8,7 +8,7 @@
 :- use_module(library(pathnames), [path_concat/3]).
 
 :- use_module(library(bundle/bundle_paths), [bundle_path/3]).
-:- use_module(ciaobld(third_party_custom), [third_party_custom_path/2]).
+:- use_module(ciaobld(foreign_custom), [foreign_custom_path/2]).
 
 % ---------------------------------------------------------------------------
 
@@ -280,10 +280,10 @@ has_bootstrap.
 
 % Path to bootstrap HTML framework
 'httpserv.file_path'('', F) :-
-    path_concat(~third_party_custom_path(node_modules), 'bootstrap/dist', F).
+    path_concat(~foreign_custom_path(node_modules), 'bootstrap/dist', F).
 % (jquery is needed for bootstrap dropdown menus)
 'httpserv.file_path'('', F) :-
-    path_concat(~third_party_custom_path(node_modules), 'jquery/dist', F).
+    path_concat(~foreign_custom_path(node_modules), 'jquery/dist', F).
 
 :- export(bootstrap_theme/1).
 % TODO: ad-hoc (see bootswatch)
@@ -320,7 +320,7 @@ bootstrap_theme_dir(Theme, Dir) :-
 'httpserv.file_path'(Dir, F) :-
     bootstrap_theme_dir(Theme, ThemeDir),
     atom_concat('/', ThemeDir, Dir),
-    path_concat(~third_party_custom_path(node_modules), 'bootswatch/dist', D),
+    path_concat(~foreign_custom_path(node_modules), 'bootswatch/dist', D),
     path_concat(D, Theme, F).
 
 bootstrap_css_link(Layout) := ~bootstrap_theme_css_link(~bootstrap_layout_theme(Layout)) :- has_bootstrap.
@@ -740,7 +740,7 @@ lang_mode('css',        'mode/css/css.js', 'text/css').
 lang_mode('sh',         'mode/shell/shell.js', 'text/sh').
 
 'httpserv.file_path'('', F) :-
-    path_concat(~third_party_custom_path(node_modules), 'codemirror', F).
+    path_concat(~foreign_custom_path(node_modules), 'codemirror', F).
 
 :- export(emit_builtin_edit/4).
 emit_builtin_edit(Lang, Path) -->
