@@ -2,25 +2,21 @@
 
 :- doc(title,  "Bundle Hooks for WUI").
 
-:- use_module(ciaobld(foreign_custom)).
-
-% (hook)
-custom_run(fetch_externals, []) :- !,
-    foreign_custom_install(wui).
-
-% (hook)
-foreign_dep(cmd, 'node', 'Node (http://nodejs.org)').
-foreign_dep(cmd, 'npm', 'NPM (http://www.npmjs.com)').
-%
-foreign_dep(npm, 'codemirror', 'https://codemirror.net').
-%
-% foreign_dep(npm, '@popperjs/core', 'https://popper.js.org'). % TODO: requires for bootstrap
-% foreign_dep(npm, 'jquery', 'https://jquery.com'). % TODO: avoid this dep
-% foreign_dep(npm, 'bootstrap', 'http://getbootstrap.com'). % TODO: avoid this dep
-% foreign_dep(npm, 'bootswatch', 'http://bootswatch.com'). % TODO: avoid this dep
-% Some web fonts
-foreign_dep(npm, 'source-sans-pro', 'https://github.com/adobe-fonts/source-sans-pro').
-foreign_dep(npm, 'source-code-pro', 'https://github.com/adobe-fonts/source-code-pro').
+foreign_dep(node) {
+    cmd(node).
+    comment("Node (http://nodejs.org)").
+}.
+foreign_dep(npm_packages) {
+    build_system(npm).
+    package(codemirror). % https://codemirror.net
+    % package('@popperjs/core'). % https://popper.js.org; TODO: requires for bootstrap
+    % package(jquery). % https://jquery.com; TODO: avoid this dep
+    % package(bootstrap). % http://getbootstrap.com; TODO: avoid this dep
+    % package(bootswatch). % http://bootswatch.com; TODO: avoid this dep
+    % Some web fonts
+    package('source-sans-pro'). % https://github.com/adobe-fonts/source-sans-pro
+    package('source-code-pro'). % https://github.com/adobe-fonts/source-code-pro
+}.
 
 % ---------------------------------------------------------------------------
 % Prepare site/ for distribution (or file serving)

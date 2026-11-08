@@ -13,10 +13,11 @@ Additionally this bundle contains support libraries for building
 
 ## Build
     
-This code depends on some third-party tools and libraries. You can use
-this script to install them:
+This code depends on some third-party tools and libraries (Node and
+npm packages). The build installs the npm packages (with npm, which
+needs the network the first time); to install them before building:
 ```	
-$ ciao custom_run . fetch_externals
+$ ciao foreign:install .
 ```
 Then you can build the bundle with:
 ```	
