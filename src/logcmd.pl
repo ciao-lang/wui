@@ -5,7 +5,7 @@
 :- use_module(engine(stream_basic)).
 :- use_module(engine(io_basic)).
 :- use_module(wui(timestamp_date), [timestamp_atom/1]).
-:- use_module(library(system_extra), [mkpath/1]).
+:- use_module(library(system), [mkpath/1]).
 :- use_module(library(stream_utils), [string_to_file/2]).
 :- use_module(library(pathnames), [path_concat/3]).
 
